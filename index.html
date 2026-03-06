@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Safe Space for You</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --accent-color: #79a6ff;
+            --text-color: #c9d1d9;
+            --glow-color: rgba(121, 166, 255, 0.4);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            z-index: 2;
+        }
+
+        h1 {
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 50px;
+            opacity: 0.8;
+        }
+
+        /* The Breathing Animation */
+        .breath-wrapper {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .main-circle {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border-radius: 50%;
+            box-shadow: 0 0 40px var(--glow-color), 0 0 80px var(--glow-color);
+            animation: breatheAnimation 16s infinite ease-in-out;
+        }
+
+        .pulse-ring {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border: 2px solid var(--accent-color);
+            border-radius: 50%;
+            animation: pulseAnimation 16s infinite ease-in-out;
+            opacity: 0;
+        }
+
+        @keyframes breatheAnimation {
+            0%, 100% { transform: scale(1); opacity: 0.6; } /* Rest */
+            25% { transform: scale(2.5); opacity: 1; }    /* Inhale */
+            50% { transform: scale(2.5); opacity: 1; }    /* Hold */
+            75% { transform: scale(1); opacity: 0.6; }    /* Exhale */
+        }
+
+        @keyframes pulseAnimation {
+            0% { transform: scale(1); opacity: 0; }
+            10% { opacity: 0.3; }
+            25% { transform: scale(3.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 0; }
+        }
+
+        #breathe-text {
+            margin-top: 40px;
+            font-size: 1.4rem;
+            color: var(--accent-color);
+            height: 30px;
+            transition: all 0.8s ease;
+        }
+
+        /* Message Section */
+        .footer-note {
+            margin-top: 60px;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 400px;
+        }
+
+        .footer-note p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            font-style: italic;
+            color: #8b949e;
+        }
+
+        .heart {
+            color: #ff7b72;
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Breathe With Me</h1>
+        
+        <div class="breath-wrapper">
+            <div class="pulse-ring"></div>
+            <div class="main-circle"></div>
+        </div>
+
+        <div id="breathe-text">Starting...</div>
+
+        <div class="footer-note">
+            <p>
+                "I know today was heavy and your heart is tired. 
+                I’m right here on the other side of this screen. 
+                You don't have to carry it all alone anymore. 
+                You are safe with me. <span class="heart">♥</span>"
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const textElement = document.getElementById('breathe-text');
+        
+        const phases = [
+            { text: "Breathe In...", duration: 4000 },
+            { text: "Hold it...", duration: 4000 },
+            { text: "Release Slowly...", duration: 4000 },
+            { text: "Rest...", duration: 4000 }
+        ];
+
+        let currentPhase = 0;
+
+        function runCycle() {
+            // Update Text
+            textElement.style.opacity = "0";
+            
+            setTimeout(() => {
+                textElement.innerText = phases[currentPhase].text;
+                textElement.style.opacity = "1";
+                
+                const nextDelay = phases[currentPhase].duration;
+                currentPhase = (currentPhase + 1) % phases.length;
+                
+                setTimeout(runCycle, nextDelay - 600);
+            }, 600);
+        }
+
+        // Initialize
+        window.onload = () => {
+            setTimeout(runCycle, 1000);
+        };
+    </script>
+</body>
+</html>
